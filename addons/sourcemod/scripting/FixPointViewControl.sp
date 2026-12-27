@@ -11,7 +11,7 @@ public Plugin myinfo =
 	name = "FixPointViewcontrol",
 	author = "xen + BotoX",
 	description = "Fixes the point_viewcontrol bug",
-	version = "1.2.3",
+	version = "1.2.4",
 	url = ""
 }
 
@@ -57,7 +57,10 @@ public MRESReturn Hook_AcceptInput(int entity, DHookReturn hReturn, DHookParam h
 	
 	if (iActivator < 1 || iActivator > MaxClients)
 		return MRES_Ignored;
-	else if (StrEqual(sCommand, "Disable", false))
+
+	// Disable only gives the view back to m_hPlayer. Point it at the activator only if they are watching
+	// this camera, otherwise the real viewer would be left stuck on a camera that is switched off.
+	if (StrEqual(sCommand, "Disable", false) && GetEntPropEnt(iActivator, Prop_Data, "m_hViewEntity") == entity)
 		SetEntPropEnt(entity, Prop_Data, "m_hPlayer", iActivator);
 
 	return MRES_Ignored;

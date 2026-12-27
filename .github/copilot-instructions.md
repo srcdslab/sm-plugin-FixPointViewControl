@@ -67,7 +67,7 @@ This plugin specifically addresses a bug where `point_viewcontrol` entities don'
 
 1. **Entity Hook**: Hooks all `point_viewcontrol` entities when created
 2. **Input Interception**: Intercepts `AcceptInput` calls
-3. **Disable Fix**: When "Disable" command is received, sets `m_hPlayer` property to the activator
+3. **Disable Fix**: When "Disable" command is received, sets `m_hPlayer` property to the activator, only if the activator is viewing this camera
 
 ### Critical Code Patterns
 ```sourcepawn
